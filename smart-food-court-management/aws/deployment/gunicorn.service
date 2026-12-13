@@ -1,0 +1,24 @@
+# systemd Unit File for Gunicorn Flask Application
+# Place at /etc/systemd/system/smart-food-court.service
+
+[Unit]
+Description=Gunicorn instance to serve Smart Food Court Flask API
+After=network.target
+
+[Service]
+User=ec2-user
+Group=ec2-user
+WorkingDirectory=/opt/smart-food-court/backend
+EnvironmentFile=/opt/smart-food-court/.env
+ExecStart=/opt/smart-food-court/backend/.venv/bin/gunicorn \
+    --workers 3 \
+    --bind 127.0.0.1:5000 \
+    --timeout 60 \
+    --access-logfile /var/log/smart-food-court/access.log \
+    --error-logfile /var/log/smart-food-court/error.log \
+    "run:app"
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

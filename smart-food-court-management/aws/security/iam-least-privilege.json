@@ -1,0 +1,60 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadWriteFoodCourtMediaBucketOnly",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:GetObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": "arn:aws:s3:::sfc-prod-media-ap-south-1/menu/*"
+    },
+    {
+      "Sid": "ListMediaBucketPrefix",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket"
+      ],
+      "Resource": "arn:aws:s3:::sfc-prod-media-ap-south-1",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": [
+            "menu/*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "ReadAppSecretsFromSSM",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:GetParameter",
+        "ssm:GetParameters",
+        "ssm:GetParametersByPath"
+      ],
+      "Resource": "arn:aws:ssm:ap-south-1:*:parameter/smart-food-court/prod/*"
+    },
+    {
+      "Sid": "DecryptSSMAndS3WithCustomerKMSKey",
+      "Effect": "Allow",
+      "Action": [
+        "kms:Decrypt",
+        "kms:GenerateDataKey"
+      ],
+      "Resource": "arn:aws:kms:ap-south-1:*:key/REPLACE_WITH_KMS_KEY_ID"
+    },
+    {
+      "Sid": "PublishApplicationLogsToCloudWatch",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents",
+        "cloudwatch:PutMetricData"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
